@@ -188,16 +188,104 @@
     .sprite {
       width: 30px;
       height: 48px;
+      image-rendering: pixelated;
       background:
-        linear-gradient(#ffd96a 0 9px, transparent 9px),
-        linear-gradient(90deg, transparent 0 6px, #f8fbff 6px 24px, transparent 24px),
-        linear-gradient(#77e7ff 12px 28px, #1b245c 28px 48px);
+        linear-gradient(90deg, transparent 0 8px, #ffd96a 8px 22px, transparent 22px 30px) 0 0 / 30px 8px no-repeat,
+        linear-gradient(90deg, transparent 0 4px, #ffd9bd 4px 26px, transparent 26px 30px) 0 8px / 30px 8px no-repeat,
+        linear-gradient(90deg, #77e7ff 0 6px, #f8fbff 6px 24px, #77e7ff 24px 30px) 0 16px / 30px 16px no-repeat,
+        linear-gradient(90deg, transparent 0 5px, #1b245c 5px 13px, transparent 13px 17px, #1b245c 17px 25px, transparent 25px 30px) 0 32px / 30px 16px no-repeat;
       border: 2px solid #f8fbff;
       box-shadow: 4px 4px 0 #05091f;
     }
 
-    .sprite:nth-child(2) { height: 42px; background: linear-gradient(#ff98c9 0 12px, #f8fbff 12px 28px, #33429d 28px 42px); }
-    .sprite:nth-child(3) { height: 52px; background: linear-gradient(#83f28f 0 10px, #ffd96a 10px 28px, #0e5d56 28px 52px); }
+    .sprite:nth-child(2) {
+      height: 42px;
+      background:
+        linear-gradient(90deg, transparent 0 7px, #ff98c9 7px 23px, transparent 23px 30px) 0 0 / 30px 10px no-repeat,
+        linear-gradient(90deg, transparent 0 5px, #ffd9bd 5px 25px, transparent 25px 30px) 0 10px / 30px 8px no-repeat,
+        linear-gradient(90deg, #ff98c9 0 6px, #f8fbff 6px 24px, #ff98c9 24px 30px) 0 18px / 30px 12px no-repeat,
+        linear-gradient(90deg, transparent 0 5px, #33429d 5px 13px, transparent 13px 17px, #33429d 17px 25px, transparent 25px 30px) 0 30px / 30px 12px no-repeat;
+    }
+
+    .sprite:nth-child(3) {
+      height: 52px;
+      background:
+        linear-gradient(90deg, transparent 0 6px, #83f28f 6px 24px, transparent 24px 30px) 0 0 / 30px 10px no-repeat,
+        linear-gradient(90deg, transparent 0 4px, #ffd9bd 4px 26px, transparent 26px 30px) 0 10px / 30px 8px no-repeat,
+        linear-gradient(90deg, #0e5d56 0 6px, #ffd96a 6px 24px, #0e5d56 24px 30px) 0 18px / 30px 18px no-repeat,
+        linear-gradient(90deg, transparent 0 5px, #0e5d56 5px 13px, transparent 13px 17px, #0e5d56 17px 25px, transparent 25px 30px) 0 36px / 30px 16px no-repeat;
+    }
+
+    .pixel-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pixel-card {
+      padding: 14px;
+      border: 3px solid rgba(255,255,255,.72);
+      background: rgba(0,0,0,.2);
+      box-shadow: 5px 5px 0 rgba(0,0,0,.45);
+      text-align: center;
+    }
+
+    .pixel-icon {
+      --skin: #ffd9bd;
+      --hair: #ffd96a;
+      --cloth: #77e7ff;
+      --pants: #1b245c;
+      display: inline-block;
+      width: 64px;
+      height: 72px;
+      margin: 0 auto 10px;
+      image-rendering: pixelated;
+      background:
+        linear-gradient(90deg, transparent 0 14px, var(--hair) 14px 50px, transparent 50px 64px) 0 0 / 64px 14px no-repeat,
+        linear-gradient(90deg, transparent 0 10px, var(--skin) 10px 54px, transparent 54px 64px) 0 14px / 64px 14px no-repeat,
+        linear-gradient(90deg, transparent 0 8px, var(--cloth) 8px 56px, transparent 56px 64px) 0 28px / 64px 24px no-repeat,
+        linear-gradient(90deg, transparent 0 10px, var(--pants) 10px 26px, transparent 26px 38px, var(--pants) 38px 54px, transparent 54px 64px) 0 52px / 64px 20px no-repeat;
+      border: 3px solid #f8fbff;
+      box-shadow: 5px 5px 0 #05091f;
+    }
+
+    .pixel-icon.sage { --hair: #d7ddff; --cloth: #8367ff; --pants: #271b5f; }
+    .pixel-icon.mage { --hair: #ff98c9; --cloth: #0e5d56; --pants: #102f53; }
+    .pixel-icon.builder { --hair: #83f28f; --cloth: #ffd96a; --pants: #7b4d12; }
+
+    .monster {
+      display: inline-block;
+      width: 72px;
+      height: 60px;
+      margin: 0 auto 10px;
+      image-rendering: pixelated;
+      background:
+        radial-gradient(circle at 22px 22px, #f8fbff 0 4px, transparent 5px),
+        radial-gradient(circle at 50px 22px, #f8fbff 0 4px, transparent 5px),
+        linear-gradient(90deg, transparent 0 8px, var(--aqua) 8px 64px, transparent 64px 72px) 0 10px / 72px 36px no-repeat,
+        linear-gradient(90deg, transparent 0 18px, var(--aqua) 18px 30px, transparent 30px 42px, var(--aqua) 42px 54px, transparent 54px 72px) 0 46px / 72px 14px no-repeat;
+      filter: drop-shadow(5px 5px 0 #05091f);
+    }
+
+    .monster.red {
+      background:
+        radial-gradient(circle at 22px 22px, #f8fbff 0 4px, transparent 5px),
+        radial-gradient(circle at 50px 22px, #f8fbff 0 4px, transparent 5px),
+        linear-gradient(90deg, transparent 0 8px, var(--red) 8px 64px, transparent 64px 72px) 0 10px / 72px 36px no-repeat,
+        linear-gradient(90deg, transparent 0 18px, var(--red) 18px 30px, transparent 30px 42px, var(--red) 42px 54px, transparent 54px 72px) 0 46px / 72px 14px no-repeat;
+    }
+
+    .item-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border: 3px solid #f8fbff;
+      box-shadow: 5px 5px 0 #05091f;
+      background: #0c1e72;
+      font-size: 32px;
+    }
 
     .command-panel {
       padding: 20px;
@@ -437,7 +525,8 @@
       .two-col,
       .three-col,
       .quest-board,
-      .status-grid {
+      .status-grid,
+      .pixel-row {
         grid-template-columns: 1fr;
       }
 
@@ -559,6 +648,35 @@
       </div>
     </section>
 
+    <section id="party" class="pixel-window">
+      <div class="section-head">
+        <span class="sid">PT1</span>
+        <h2>なかまを選ぶ</h2>
+      </div>
+      <div class="pixel-row">
+        <div class="pixel-card">
+          <span class="pixel-icon"></span>
+          <h3>理論の勇者</h3>
+          <p>定義、定理、証明を読み進める。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="pixel-icon sage"></span>
+          <h3>圏論の賢者</h3>
+          <p>抽象構造をつないで地図にする。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="pixel-icon mage"></span>
+          <h3>形式化の魔法使い</h3>
+          <p>Leanや計算で呪文を検証する。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="pixel-icon builder"></span>
+          <h3>実装の職人</h3>
+          <p>小さな試作から成果物を作る。</p>
+        </div>
+      </div>
+    </section>
+
     <section id="map" class="pixel-window">
       <div class="section-head">
         <span class="sid">MM1</span>
@@ -640,6 +758,30 @@ mindmap
       </div>
     </section>
 
+    <section id="monsters" class="pixel-window">
+      <div class="section-head">
+        <span class="sid">MS1</span>
+        <h2>立ちはだかるまもの</h2>
+      </div>
+      <div class="three-col">
+        <div class="pixel-card">
+          <span class="monster"></span>
+          <h3>基礎未習スライム</h3>
+          <p>まず教科書とセミナーで装備を整える。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="monster red"></span>
+          <h3>テーマ肥大ドラゴン</h3>
+          <p>卒業可能なサイズへクエストを切る。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="monster"></span>
+          <h3>論文読解ゴーレム</h3>
+          <p>語彙、例、先行研究を一つずつ崩す。</p>
+        </div>
+      </div>
+    </section>
+
     <section id="status" class="pixel-window">
       <div class="section-head">
         <span class="sid">ST1</span>
@@ -666,6 +808,35 @@ mindmap
             <li>自走力が高いなら、探索的テーマも候補。</li>
             <li>自由度が高すぎるなら、卒業可能な範囲へ縮約。</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="items" class="pixel-window">
+      <div class="section-head">
+        <span class="sid">IT1</span>
+        <h2>どうぐぶくろ</h2>
+      </div>
+      <div class="pixel-row">
+        <div class="pixel-card">
+          <span class="item-icon">📘</span>
+          <h3>基礎文献</h3>
+          <p>最初の装備。読む順番が大事。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="item-icon">🧭</span>
+          <h3>研究地図</h3>
+          <p>テーマと学生の位置を合わせる。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="item-icon">⚙</span>
+          <h3>計算道具</h3>
+          <p>実験・形式化・可視化に使う。</p>
+        </div>
+        <div class="pixel-card">
+          <span class="item-icon">✉</span>
+          <h3>相談メモ</h3>
+          <p>志望ルートと興味を短く整理する。</p>
         </div>
       </div>
     </section>

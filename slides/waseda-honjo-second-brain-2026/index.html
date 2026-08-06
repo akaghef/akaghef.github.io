@@ -1,0 +1,1206 @@
+<!doctype html>
+<!--
+SOURCE CONTRACT
+- Continuous layout and typography derive from upstream_pyramid_continuous (1).html.
+- Pyramid images are rendered from why_what_how_pyramid_fixed.html and why_what_how_birdman.html.
+- Self-introduction content is taken from slides 1-3 of 本庄早稲田２.pptx.
+- Public structure is HOOK → AI NOW → WHY → WHAT → HOW. META is a value layer, not a chapter.
+- Second Brain means a Vault shared by a human through Obsidian and by an AI agent through reading, writing, search, and execution.
+- Do not redraw or restyle those pyramid assets inside this file; update the source assets instead.
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Your Second Brain｜本庄早稲田2</title>
+<style>
+  :root{
+    --ink:#132033;
+    --muted:#607087;
+    --line:#dce3ed;
+    --paper:#ffffff;
+    --soft:#f5f7fb;
+    --navy:#102a63;
+    --why:#f36f91;
+    --what:#3da8e8;
+    --how:#23b5b0;
+    --shadow:0 18px 55px rgba(19,32,51,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--paper);
+    font-family:Inter,"Noto Sans JP","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;
+    line-height:1.7;
+  }
+  button{font:inherit}
+  .progress{position:fixed;inset:0 0 auto;height:5px;z-index:50;background:#e9edf3}
+  .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--why),var(--what),var(--how))}
+  .shell{width:min(1180px,calc(100% - 48px));margin:auto}
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .hero{
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    background:
+      radial-gradient(circle at 88% 18%,rgba(61,168,232,.10),transparent 30%),
+      linear-gradient(180deg,#fff 0%,#f7f9fc 100%);
+  }
+  .eyebrow{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--navy);text-transform:uppercase}
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(52px,7vw,96px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 26px;max-width:1000px}
+  h2{font-size:clamp(36px,4.8vw,66px);line-height:1.12;letter-spacing:-.045em;margin:14px 0 24px}
+  h3{font-size:clamp(22px,2.1vw,30px);line-height:1.25;margin-bottom:12px}
+  .lead{font-size:clamp(20px,2vw,30px);color:#394b66;max-width:880px}
+  .hero-line{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .pill{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-weight:800;background:#fff}
+  .section-intro{
+    max-width:1180px;
+    margin-bottom:48px;
+    display:grid;
+    grid-template-columns:150px minmax(0,1fr);
+    column-gap:42px;
+    align-items:start;
+  }
+  .section-intro .eyebrow{
+    grid-column:1;
+    grid-row:1 / span 2;
+    position:relative;
+    padding-top:17px;
+  }
+  .section-intro .eyebrow::after{
+    content:"";
+    position:absolute;
+    top:26px;
+    left:calc(100% - 2px);
+    width:28px;
+    height:2px;
+    background:var(--what);
+  }
+  .section-intro h2{grid-column:2}
+  .section-intro p{grid-column:2;font-size:20px;color:var(--muted)}
+  .byline{margin-top:34px;color:var(--muted);font-size:17px;font-weight:800}
+
+  .profile{
+    display:grid;
+    grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr);
+    gap:54px;
+    align-items:start;
+  }
+  .profile-name{
+    padding-top:4px;
+  }
+  .profile-name strong{
+    display:block;
+    margin-bottom:18px;
+    font-size:clamp(42px,5vw,68px);
+    line-height:1.08;
+    letter-spacing:-.04em;
+  }
+  .profile-name span{display:block;color:var(--muted);font-size:18px}
+  .profile-details{margin:0;border-top:1px solid var(--line)}
+  .profile-details>div{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:22px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .profile-details dt{font-weight:900;color:var(--navy)}
+  .profile-details dd{margin:0;color:#394b66;font-size:18px}
+  .interrupt{
+    margin-top:46px;
+    padding:24px 28px;
+    border-left:8px solid var(--what);
+    background:#eef7fd;
+    font-size:25px;
+    font-weight:900;
+  }
+  .intro-gallery{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:34px;
+  }
+  .intro-shot{
+    position:relative;
+    margin:0;
+    overflow:hidden;
+    border-radius:22px;
+    background:#101928;
+    box-shadow:0 16px 38px rgba(19,32,51,.12);
+  }
+  .intro-shot img{
+    display:block;
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+  }
+  .intro-shot figcaption{
+    position:absolute;
+    inset:auto 0 0;
+    padding:42px 22px 18px;
+    color:#fff;
+    background:linear-gradient(transparent,rgba(8,16,30,.88));
+  }
+  .intro-shot figcaption strong{display:block;font-size:21px}
+  .intro-shot figcaption span{display:block;color:#dce6f5;font-size:14px}
+
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:24px}
+  .live-panel{
+    min-height:390px;
+    padding:36px;
+    border-radius:30px;
+    color:#fff;
+    background:var(--navy);
+    box-shadow:0 22px 52px rgba(16,42,99,.18);
+  }
+  .live-label{display:inline-block;padding:6px 11px;border-radius:999px;background:#fff;color:var(--navy);font-size:13px;font-weight:900;letter-spacing:.08em}
+  .live-panel h3{margin-top:26px;font-size:34px}
+  .prompt{
+    margin-top:30px;
+    padding:20px 22px;
+    border:1px solid rgba(255,255,255,.24);
+    border-radius:18px;
+    background:rgba(255,255,255,.10);
+    font-size:20px;
+    font-weight:800;
+  }
+  .live-panel p{color:#dbe5ff;font-size:18px}
+  .capability-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .capability{
+    padding:22px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:#fff;
+  }
+  .capability strong{display:block;margin-bottom:6px;font-size:18px}
+  .capability span{color:var(--muted)}
+  .hook-question{
+    margin-top:34px;
+    padding:25px 28px;
+    border-left:8px solid var(--what);
+    background:#eef7fd;
+    font-size:24px;
+    font-weight:900;
+  }
+
+  .history{display:grid;gap:0;margin-top:44px}
+  .era{
+    display:grid;
+    grid-template-columns:130px 34px 1fr;
+    min-height:116px;
+  }
+  .year{padding-top:4px;font-size:29px;font-weight:900;color:var(--navy)}
+  .rail{position:relative}
+  .rail::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;background:#d7dfeb}
+  .era:first-child .rail::before{top:17px}
+  .era:last-child .rail::before{bottom:calc(100% - 18px)}
+  .dot{position:absolute;z-index:1;top:8px;left:7px;width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:var(--what);box-shadow:0 0 0 2px var(--what)}
+  .era.future .dot{background:var(--how);box-shadow:0 0 0 2px var(--how)}
+  .era-copy{padding:0 0 30px 20px}
+  .era-copy h3{margin-bottom:6px}
+  .era-copy p{margin:0;color:var(--muted);font-size:18px}
+  .era-copy .terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .term{padding:5px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:800}
+  .future .term{border-color:#a9ded9;background:#e9f8f6}
+
+  .forecast-source{
+    margin-top:28px;
+    padding:18px 22px;
+    border-left:6px solid var(--what);
+    background:#eef7fd;
+    color:#394b66;
+  }
+  .forecast-source strong{color:var(--navy)}
+  .forecast-source a{color:var(--navy);font-weight:900}
+  .forecast-grid{
+    display:grid;
+    grid-template-columns:1fr 54px 1fr 54px 1fr;
+    align-items:stretch;
+    gap:12px;
+    margin-top:34px;
+  }
+  .forecast-arrow{display:grid;place-items:center;color:var(--what);font-size:36px;font-weight:900}
+  .forecast-card{
+    min-height:570px;
+    padding:28px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:#fff;
+  }
+  .forecast-card.kg{border-color:#acd7ef;background:#f5fbff}
+  .forecast-card.lgm{border-color:#9edbd6;background:#f4fbfa}
+  .forecast-year{font-size:18px;font-weight:900;color:var(--muted)}
+  .forecast-card h3{margin:7px 0 2px;font-size:30px}
+  .forecast-role{margin-bottom:20px;color:var(--navy);font-size:18px;font-weight:900}
+  .forecast-figure{
+    margin:0 0 20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+  }
+  .forecast-figure a:first-child{display:block}
+  .forecast-figure img{
+    display:block;
+    width:100%;
+    height:148px;
+    object-fit:cover;
+    object-position:center;
+  }
+  .forecast-figure.model img{
+    object-fit:contain;
+    padding:8px;
+  }
+  .forecast-figure figcaption{
+    padding:8px 10px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.35;
+  }
+  .forecast-figure figcaption a{color:inherit;font-weight:800}
+  .forecast-card ul{margin:0;padding-left:1.25em;color:#394b66}
+  .forecast-card li+li{margin-top:7px}
+  .forecast-shift{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    color:var(--navy);
+    font-weight:900;
+  }
+  .forecast-conclusion{
+    margin-top:28px;
+    padding:24px 28px;
+    border-radius:18px;
+    color:#fff;
+    background:var(--navy);
+    font-size:22px;
+    font-weight:900;
+  }
+  .forecast-beyond{margin:16px 4px 0;color:var(--muted);font-weight:800;text-align:right}
+
+  .definition{
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:30px;
+    align-items:stretch;
+  }
+  .definition-main{
+    padding:38px;
+    border-radius:30px;
+    color:#fff;
+    background:var(--navy);
+  }
+  .definition-main .eyebrow{color:#bcd6ff}
+  .definition-main h2{font-size:clamp(32px,3vw,44px)}
+  .definition-main p{font-size:20px;color:#dce6fb}
+  .shift-list{display:grid;gap:14px}
+  .shift{
+    display:grid;
+    grid-template-columns:92px 1fr;
+    align-items:center;
+    gap:18px;
+    padding:22px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:#fff;
+    box-shadow:0 12px 34px rgba(19,32,51,.07);
+  }
+  .shift b{display:grid;place-items:center;height:54px;border-radius:14px;color:#fff;background:var(--what);font-size:15px}
+  .shift:nth-child(2) b{background:var(--how)}
+  .shift:nth-child(3) b{background:var(--why)}
+  .shift strong{display:block;margin-bottom:4px;font-size:19px}
+  .shift span{color:var(--muted)}
+
+  .thesis{
+    padding:50px;
+    border-radius:34px;
+    background:linear-gradient(145deg,#f8fbff,#fff);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .thesis h2{max-width:900px}
+  .thesis p{max-width:850px;color:var(--muted);font-size:21px}
+  .thesis-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  .thesis-step{padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+  .thesis-step b{display:block;margin-bottom:8px;font-size:18px}
+  .thesis-step span{color:var(--muted)}
+
+  .pyramid-stage{margin-top:38px}
+  .pyramid-tabs{display:flex;gap:10px;margin-bottom:18px}
+  .pyramid-tab{
+    cursor:pointer;
+    padding:10px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--muted);
+    background:#fff;
+    font-weight:900;
+  }
+  .pyramid-tab[aria-selected="true"]{color:#fff;background:var(--navy);border-color:var(--navy)}
+  .pyramid-frame{
+    overflow:hidden;
+    width:100%;
+    aspect-ratio:16/9;
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:#fff;
+    box-shadow:var(--shadow);
+  }
+  .pyramid-frame img{display:block;width:100%;height:100%;object-fit:contain}
+  .source-note{margin:16px 4px 0;color:var(--muted);font-size:14px}
+  .feedback-loop{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin-top:22px;
+    padding:18px 24px;
+    border:1px solid #a9ded9;
+    border-radius:18px;
+    color:var(--navy);
+    background:#e9f8f6;
+    font-size:18px;
+    font-weight:900;
+  }
+  .feedback-loop b{color:var(--how);font-size:28px}
+
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .memory-panel{
+    min-height:300px;
+    padding:32px;
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:#fff;
+  }
+  .memory-panel.good{background:linear-gradient(145deg,#eef7fd,#fff);border-color:#b7dbef}
+  .memory-panel h3{font-size:28px}
+  .memory-panel p{color:var(--muted);font-size:18px}
+  .memory-stack{display:grid;gap:10px;margin-top:24px}
+  .memory-item{padding:13px 16px;border-radius:13px;background:var(--soft);font-weight:800}
+  .memory-panel.good .memory-item{background:#fff;border:1px solid #d6e9f5}
+  .context-bridge{
+    margin-top:26px;
+    padding:26px 30px;
+    border-left:8px solid var(--why);
+    background:#fde9ef;
+    font-size:24px;
+    font-weight:900;
+  }
+
+  .vault-architecture{
+    display:grid;
+    grid-template-columns:minmax(220px,.72fr) 74px minmax(360px,1.2fr) 74px minmax(220px,.72fr);
+    align-items:center;
+    gap:14px;
+    margin-top:42px;
+  }
+  .actor{
+    padding:28px 22px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:#fff;
+    text-align:center;
+  }
+  .actor strong{display:block;margin-bottom:8px;font-size:25px}
+  .actor span{color:var(--muted)}
+  .connector{text-align:center;color:var(--what);font-size:36px;font-weight:900}
+  .connector small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+  .vault-core{
+    padding:32px;
+    border:4px solid var(--navy);
+    border-radius:28px;
+    background:#fff;
+    box-shadow:var(--shadow);
+  }
+  .vault-core h3{margin-bottom:5px;text-align:center;color:var(--navy);font-size:34px}
+  .vault-core>p{text-align:center;color:var(--muted)}
+  .vault-items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .vault-item{padding:12px;border-radius:12px;background:var(--soft);font-size:14px;font-weight:800;text-align:center}
+
+  .conditions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+  .condition{
+    display:grid;
+    grid-template-columns:82px 1fr;
+    align-items:center;
+    gap:16px;
+    padding:21px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:#fff;
+  }
+  .condition b{display:grid;place-items:center;height:52px;border-radius:13px;color:#fff;background:var(--navy)}
+  .condition:nth-child(2) b,.condition:nth-child(5) b{background:var(--what)}
+  .condition:nth-child(3) b,.condition:nth-child(6) b{background:var(--how)}
+  .condition strong{display:block;margin-bottom:3px;font-size:18px}
+  .condition span{color:var(--muted);font-size:14px}
+
+  .context-prompt{
+    min-height:340px;
+    display:grid;
+    place-items:center;
+    padding:48px;
+    border-radius:32px;
+    color:#fff;
+    background:#10131a;
+    box-shadow:0 24px 60px rgba(16,19,26,.18);
+  }
+  .context-prompt p{
+    margin:0;
+    max-width:930px;
+    font-size:clamp(30px,4vw,56px);
+    font-weight:900;
+    line-height:1.35;
+    letter-spacing:-.035em;
+    text-align:center;
+  }
+  .context-prompt small{
+    display:block;
+    margin-bottom:20px;
+    color:#99a5b8;
+    font-size:14px;
+    letter-spacing:.12em;
+  }
+  .chat-mock{
+    overflow:hidden;
+    border:1px solid #2c3340;
+    border-radius:28px;
+    color:#f4f6fa;
+    background:#0d1016;
+    box-shadow:0 20px 52px rgba(13,16,22,.16);
+  }
+  .chat-mock-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    border-bottom:1px solid #2c3340;
+    color:#aeb8c8;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.08em;
+  }
+  .chat-mock-head span:last-child{color:#f3a9bb}
+  .chat-body{display:grid;gap:34px;padding:42px}
+  .chat-user{
+    justify-self:end;
+    max-width:720px;
+    padding:14px 20px;
+    border-radius:24px 24px 6px 24px;
+    background:#2a2f38;
+    font-size:clamp(18px,2vw,25px);
+    font-weight:800;
+  }
+  .chat-response{
+    display:grid;
+    grid-template-columns:48px minmax(0,1fr);
+    gap:16px;
+    align-items:start;
+  }
+  .chat-service-icon{
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    border:1px solid #4a5566;
+    border-radius:50%;
+    background:#20252e;
+  }
+  .chat-service-icon img{
+    width:25px;
+    height:25px;
+    filter:brightness(0) invert(1);
+  }
+  .chat-response-main{min-width:0}
+  .chat-service-name{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 9px 4px;
+    color:#dce4f0;
+    font-size:15px;
+    font-weight:900;
+  }
+  .chat-service-name span{
+    color:#7f8a9b;
+    font-size:12px;
+    font-weight:800;
+  }
+  .chat-answer{
+    margin:0;
+    padding:24px 26px;
+    border:1px solid #343c48;
+    border-radius:6px 24px 24px 24px;
+    color:#f4f6fa;
+    background:#1c2129;
+    font-size:clamp(19px,2.1vw,27px);
+    line-height:1.85;
+    font-weight:700;
+  }
+  .chat-answer mark{
+    padding:2px 4px;
+    color:#ffd9e2;
+    background:rgba(243,111,145,.25);
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .context-evidence{
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(260px,.6fr);
+    gap:22px;
+    align-items:start;
+    margin-top:26px;
+  }
+  .context-tags{display:flex;flex-wrap:wrap;gap:9px}
+  .context-tag{
+    padding:7px 12px;
+    border:1px solid #f1b5c3;
+    border-radius:999px;
+    color:#9f2949;
+    background:#fff3f6;
+    font-size:14px;
+    font-weight:900;
+  }
+  .context-verdict{
+    padding:20px 22px;
+    border-left:7px solid var(--why);
+    background:#fff4f7;
+    font-size:18px;
+    font-weight:900;
+  }
+  .grounded-answer{
+    padding:42px;
+    border-radius:30px;
+    color:#fff;
+    background:#10131a;
+    box-shadow:0 24px 60px rgba(16,19,26,.18);
+  }
+  .grounded-prompt{
+    width:max-content;
+    max-width:100%;
+    margin:0 0 30px auto;
+    padding:13px 19px;
+    border-radius:999px;
+    color:#eef3ff;
+    background:#2a2f39;
+    font-size:18px;
+    font-weight:800;
+  }
+  .grounded-copy{
+    margin:0;
+    padding:30px;
+    border:1px solid #3a4352;
+    border-radius:22px;
+    color:#f6f8fc;
+    background:#20252e;
+    font-size:clamp(20px,2.2vw,28px);
+    line-height:1.85;
+    font-weight:800;
+  }
+  .grounded-copy mark{
+    padding:2px 4px;
+    color:#d7fff5;
+    background:rgba(35,181,176,.28);
+  }
+  .grounded-note{
+    margin:22px 0 0;
+    color:#b8c4d6;
+    font-size:17px;
+    text-align:right;
+  }
+  .quality-warning{
+    padding:48px;
+    border:1px solid #f0b0bf;
+    border-radius:32px;
+    background:linear-gradient(145deg,#fff8fa,#fff);
+    box-shadow:var(--shadow);
+  }
+  .quality-warning h3{
+    max-width:920px;
+    margin-bottom:32px;
+    font-size:clamp(32px,4vw,54px);
+    line-height:1.25;
+    letter-spacing:-.035em;
+  }
+  .corruption-loop{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+    margin:34px 0;
+  }
+  .corruption-step{
+    position:relative;
+    padding:20px;
+    border:1px solid #efc2cc;
+    border-radius:18px;
+    background:#fff;
+    font-weight:900;
+    text-align:center;
+  }
+  .corruption-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    top:50%;
+    right:-24px;
+    color:var(--why);
+    font-size:26px;
+    transform:translateY(-50%);
+  }
+  .quality-warning>p{
+    margin:0;
+    color:#7f2340;
+    font-size:clamp(22px,2.6vw,34px);
+    font-weight:900;
+  }
+
+  .hands-on-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:38px}
+  .hands-on-step{
+    position:relative;
+    min-height:172px;
+    padding:22px 17px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:#fff;
+  }
+  .hands-on-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    z-index:2;
+    right:-18px;
+    top:62px;
+    color:var(--what);
+    font-size:28px;
+    font-weight:900;
+  }
+  .hands-on-step b{display:block;margin-bottom:15px;color:var(--what);font-size:14px}
+  .hands-on-step strong{display:block;margin-bottom:7px;font-size:19px}
+  .hands-on-step span{color:var(--muted);font-size:14px}
+  .next{
+    min-height:62vh;
+    display:flex;
+    align-items:center;
+    color:#fff;
+    background:var(--navy);
+  }
+  .next .eyebrow{color:#bcd6ff}
+  .next p{max-width:820px;color:#dce6fb;font-size:23px}
+  .next .closing-kicker{margin-bottom:22px}
+  .next .closing-line{
+    max-width:1100px;
+    margin:0;
+    font-size:clamp(44px,6vw,78px);
+    line-height:1.16;
+    letter-spacing:-.045em;
+  }
+  footer{padding:30px 0;color:var(--muted);font-size:14px}
+
+  @media(max-width:900px){
+    .shell{width:min(100% - 30px,760px)}
+    section{padding:78px 0}
+    .hero{min-height:auto;padding:120px 0 90px}
+    .profile,.demo-grid,.definition{grid-template-columns:1fr}
+    .intro-gallery{grid-template-columns:1fr}
+    .thesis{padding:30px}
+    .thesis-steps{grid-template-columns:1fr}
+    .era{grid-template-columns:96px 30px 1fr}
+    .year{font-size:23px}
+    .pyramid-frame{border-radius:18px}
+    .section-intro{grid-template-columns:1fr;row-gap:8px}
+    .section-intro .eyebrow{grid-column:1;grid-row:auto;padding-top:0}
+    .section-intro .eyebrow::after{display:none}
+    .section-intro h2,.section-intro p{grid-column:1}
+    .why-grid,.conditions{grid-template-columns:1fr}
+    .forecast-grid{grid-template-columns:1fr}
+    .forecast-arrow{transform:rotate(90deg);min-height:34px}
+    .vault-architecture{grid-template-columns:1fr}
+    .connector{transform:rotate(90deg)}
+    .context-evidence{grid-template-columns:1fr}
+    .corruption-loop{grid-template-columns:1fr 1fr}
+    .corruption-step:nth-child(2)::after{display:none}
+    .hands-on-flow{grid-template-columns:1fr 1fr}
+    .hands-on-step:not(:last-child)::after{display:none}
+  }
+  @media(max-width:560px){
+    .capability-list{grid-template-columns:1fr}
+    .shift{grid-template-columns:74px 1fr}
+    .pyramid-tabs{align-items:stretch}
+    .pyramid-tab{flex:1;padding:9px 10px}
+    .context-prompt,.grounded-answer,.quality-warning{padding:26px}
+    .grounded-copy{padding:22px}
+    .chat-body{padding:24px}
+    .chat-response{grid-template-columns:38px minmax(0,1fr);gap:10px}
+    .chat-service-icon{width:38px;height:38px}
+    .chat-service-icon img{width:20px;height:20px}
+    .chat-answer{padding:20px}
+    .corruption-loop{grid-template-columns:1fr}
+    .corruption-step::after{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+<main>
+  <section class="hero">
+    <div class="shell">
+      <div class="eyebrow">Make your second brain</div>
+      <h1>セカンドブレインを<br>構築しよう</h1>
+      <p class="lead">今日は、AIを使うほど必要になる「自分の思考の土台」の話をします。</p>
+      <p class="byline">西森 湧也｜東京科学大学 修士2年</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">INTRO</div>
+        <p>数学・航空工学・プログラミング・人力飛行機</p>
+      </div>
+      <div class="profile">
+        <div class="profile-name">
+          <strong>西森 湧也</strong>
+          <span>東京科学大学　修士2年</span>
+          <span>情報理工学院　数理・計算科学系</span>
+        </div>
+        <dl class="profile-details">
+          <div><dt>興味</dt><dd>数学・理論物理（量子力学）、航空工学、プログラミング</dd></div>
+          <div><dt>特に</dt><dd>リー代数、量子群、多様体、結び目の量子トポロジー、微分演算子の代数的構造</dd></div>
+          <div><dt>鳥人間</dt><dd>人力飛行機製作</dd></div>
+          <div><dt>趣味</dt><dd>Minecraft、計算機制作（世界最速・最高密度の加算機、三角関数計算機など）</dd></div>
+          <div><dt>ひとこと</dt><dd>微分演算子大好きマン</dd></div>
+        </dl>
+      </div>
+      <div class="interrupt">どんどん割り込む勢いで質問してきてください！</div>
+      <div class="intro-gallery" aria-label="自己紹介の実績写真">
+        <figure class="intro-shot">
+          <img src="assets/intro-minecraft-computer.png" alt="Minecraftで制作した大規模な計算機">
+          <figcaption>
+            <strong>Minecraft｜計算機制作</strong>
+            <span>世界最速・最高密度の加算機、三角関数計算機など</span>
+          </figcaption>
+        </figure>
+        <figure class="intro-shot">
+          <img src="assets/intro-birdman-flight.jpg" alt="離陸する人力飛行機">
+          <figcaption>
+            <strong>鳥人間｜人力飛行機製作</strong>
+            <span>設計と製作を、チームで飛行へつなげる</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">HOOK</div>
+        <h2>AIは、<br>どこまでできる？</h2>
+        <p>質問・勉強・予定管理・画像生成を、その場で試します。</p>
+      </div>
+      <div class="demo-grid">
+        <article class="live-panel">
+          <span class="live-label">GPT-LIVE</span>
+          <h3>この場で質問してください。</h3>
+          <div class="prompt">「来週の予定を整理して」<br>「この考えを図にして」</div>
+          <p>AIは答えを返すだけでなく、会話の文脈を使って次の作業へつなげます。</p>
+        </article>
+        <div class="capability-list" aria-label="実演するAIの機能">
+          <div class="capability"><strong>質問</strong><span>その場の疑問を深掘りする</span></div>
+          <div class="capability"><strong>勉強</strong><span>理解に合わせて説明を変える</span></div>
+          <div class="capability"><strong>予定管理</strong><span>条件から候補を組み立てる</span></div>
+          <div class="capability"><strong>画像生成</strong><span>言葉から見える形を作る</span></div>
+        </div>
+      </div>
+      <div class="hook-question">今日の問題は、AIに何ができるかではありません。<br>AIができることが増えたとき、人間は何をするのかです。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">BACKGROUND</div>
+        <h2>AIは「答える」から<br>「動く」へ</h2>
+        <p>GPTからAgent、Harnessへ。AIは対話する道具から、仕事を継続する存在へ変わっています。</p>
+      </div>
+      <div class="history">
+        <article class="era">
+          <div class="year">2022</div><div class="rail"><span class="dot"></span></div>
+          <div class="era-copy"><h3>GPT — 答える</h3><p>自然な言葉で質問し、文章の答えを得る。</p><div class="terms"><span class="term">Chat</span><span class="term">LLM</span></div></div>
+        </article>
+        <article class="era">
+          <div class="year">2023–24</div><div class="rail"><span class="dot"></span></div>
+          <div class="era-copy"><h3>Prompt / Multimodal — 扱う</h3><p>問い方を工夫し、文章だけでなく画像・音声も扱う。</p><div class="terms"><span class="term">Prompt</span><span class="term">Vision</span><span class="term">Voice</span></div></div>
+        </article>
+        <article class="era">
+          <div class="year">2025</div><div class="rail"><span class="dot"></span></div>
+          <div class="era-copy"><h3>Agent — 進める</h3><p>複数の道具と手順をつなぎ、まとまった仕事を進める。</p><div class="terms"><span class="term">Tool use</span><span class="term">Agent</span></div></div>
+        </article>
+        <article class="era future">
+          <div class="year">2026+</div><div class="rail"><span class="dot"></span></div>
+          <div class="era-copy"><h3>Harness — 続ける</h3><p>記憶、道具、ルール、文脈を組み合わせ、長い仕事を継続する。</p><div class="terms"><span class="term">Context</span><span class="term">Memory</span><span class="term">Workflow</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">2026 → 2028</div>
+        <h2>AIは「仕事を進める」から<br>「知識構造を育てる」へ</h2>
+        <p>2026のAgent／Harnessから、Knowledge Graph、Large Graph Modelへ。AIが扱う文脈の形が変わるという西森予測です。</p>
+      </div>
+      <div class="forecast-source">
+        <strong>前提：</strong>
+        <a href="https://ai-2027.com/" target="_blank" rel="noreferrer">AI 2027</a>
+        は、2027年にAIによるAI研究が複利的に加速し、予測の不確実性も急増するシナリオを描く。以下のKG／LGMは、その先に関する西森予測。
+      </div>
+      <div class="forecast-grid">
+        <article class="forecast-card">
+          <div class="forecast-year">2026</div>
+          <h3>Agent + Harness</h3>
+          <div class="forecast-role">仕事を進める</div>
+          <figure class="forecast-figure">
+            <a href="assets/forecast-2026-palantir-aip-hero.png" target="_blank">
+              <img src="assets/forecast-2026-palantir-aip-hero.png" alt="複数の業務アプリと自動化をつなぐPalantir AIPの概念図">
+            </a>
+            <figcaption>象徴図：<a href="https://www.palantir.com/docs/foundry/aip" target="_blank" rel="noreferrer">Palantir AIP overview</a></figcaption>
+          </figure>
+          <ul>
+            <li>道具を使う</li>
+            <li>複数工程を進める</li>
+            <li>文脈を参照して継続する</li>
+          </ul>
+          <div class="forecast-shift">ただし知識は、会話・文書・アプリに分散している。</div>
+        </article>
+        <div class="forecast-arrow" aria-hidden="true">→</div>
+        <article class="forecast-card kg">
+          <div class="forecast-year">2027｜西森予測</div>
+          <h3>KG + Ontology</h3>
+          <div class="forecast-role">知識を資産化する</div>
+          <figure class="forecast-figure">
+            <a href="assets/forecast-2027-palantir-ontology.png" target="_blank">
+              <img src="assets/forecast-2027-palantir-ontology.png" alt="データ、論理、行動、セキュリティを現実世界の対象につなぐPalantir Ontology Systemの図">
+            </a>
+            <figcaption>象徴図：<a href="https://www.palantir.com/docs/foundry/architecture-center/ontology-system" target="_blank" rel="noreferrer">Palantir Ontology System</a></figcaption>
+          </figure>
+          <ul>
+            <li>KGのGUIが普及する</li>
+            <li>研究用アプリが量産される</li>
+            <li>個人・チームがKGを所有する</li>
+            <li>Graph Transformerがサービス化する</li>
+          </ul>
+          <div class="forecast-shift">知識が「文章」から「関係を持つ資産」になる。</div>
+        </article>
+        <div class="forecast-arrow" aria-hidden="true">→</div>
+        <article class="forecast-card lgm">
+          <div class="forecast-year">2028｜西森予測</div>
+          <h3>Large Graph Model</h3>
+          <div class="forecast-role">知識構造から研究する</div>
+          <figure class="forecast-figure model">
+            <a href="assets/forecast-2028-large-graph-model.png" target="_blank">
+              <img src="assets/forecast-2028-large-graph-model.png" alt="Graph Scaling Laws、Graph Foundation Model、Graph理解、Graph推論を示すLarge Graph Modelの概念図">
+            </a>
+            <figcaption>研究概念図：<a href="https://arxiv.org/abs/2308.14522" target="_blank" rel="noreferrer">Zhang et al., Graph Meets LLMs (2023), Fig. 1</a></figcaption>
+          </figure>
+          <ul>
+            <li>KGを高速・高精度・省エネで生成する</li>
+            <li>Graph上で推論する</li>
+            <li>形式化しやすい数学から研究が加速する</li>
+            <li>証明と説明を併せて生成する</li>
+          </ul>
+          <div class="forecast-shift">言語化された閃き方が、再現可能になる。</div>
+        </article>
+      </div>
+      <div class="forecast-conclusion">競争力の源泉は「強いモデルを使えるか」から、「高品質な知識構造を所有しているか」へ移る。</div>
+      <p class="forecast-beyond">その先：世界モデル／人間は研究を追う側へ？</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="thesis">
+        <div class="eyebrow">AI × HUMAN</div>
+        <h2>HOWの一部をAIに任せられるほど、<br>WHYとWHATにも注意を向けられる</h2>
+        <p>上流が偉いという話ではありません。目的・目標・具体作業を往復し、仲間と判断をつなぐための構造です。</p>
+        <div class="thesis-steps">
+          <div class="thesis-step"><b>WHY｜目的</b><span>何のために取り組むか。</span></div>
+          <div class="thesis-step"><b>WHAT｜目標</b><span>何を実現するか。</span></div>
+          <div class="thesis-step"><b>HOW｜手段</b><span>どう実行するか。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">WHY → WHAT → HOW</div>
+        <h2>目的・目標・手段を、<br>一本につなげる</h2>
+        <p>文化祭と人力飛行機を例に、目的から作業へ落とし、結果から目的と目標を見直す往復を確認します。</p>
+      </div>
+      <div class="pyramid-stage">
+        <div class="pyramid-tabs" role="tablist" aria-label="ピラミッドの例">
+          <button class="pyramid-tab" id="tabSchool" type="button" role="tab" aria-selected="true" aria-controls="pyramidFrame" data-src="assets/pyramid-school.png" data-alt="文化祭を例にしたWHY・WHAT・HOWピラミッド">文化祭の例</button>
+          <button class="pyramid-tab" id="tabBirdman" type="button" role="tab" aria-selected="false" aria-controls="pyramidFrame" data-src="assets/pyramid-birdman.png" data-alt="人力飛行機を例にしたWHY・WHAT・HOWピラミッド">鳥人間の例</button>
+        </div>
+        <div class="pyramid-frame" id="pyramidFrame" role="tabpanel" aria-labelledby="tabSchool">
+          <img id="pyramidAsset" src="assets/pyramid-school.png" alt="文化祭を例にしたWHY・WHAT・HOWピラミッド">
+        </div>
+        <div class="feedback-loop"><b>↶</b>HOWの結果・失敗・試験から、WHATとWHYを見直す</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">WHY</div>
+        <h2>賢いAIがいても、<br>自分の文脈がなければ毎回ゼロから始まる</h2>
+        <p>会話、経験、判断理由、作業状態を、次の問いに使える形で永続化する場所が必要です。</p>
+      </div>
+      <div class="why-grid">
+        <article class="memory-panel">
+          <h3>AI agentだけ</h3>
+          <p>その場では賢くても、過去の自分の経験や判断理由を持っていません。</p>
+          <div class="memory-stack">
+            <div class="memory-item">会話が終わる</div>
+            <div class="memory-item">前提をもう一度説明する</div>
+            <div class="memory-item">同じ失敗を繰り返す</div>
+          </div>
+        </article>
+        <article class="memory-panel good">
+          <h3>文脈を残したAI agent</h3>
+          <p>過去の記録、判断、結果を読み、前回の続きから問いと作業を進められます。</p>
+          <div class="memory-stack">
+            <div class="memory-item">経験と失敗を参照する</div>
+            <div class="memory-item">判断した理由を辿る</div>
+            <div class="memory-item">次の行動へ再利用する</div>
+          </div>
+        </article>
+      </div>
+      <div class="context-bridge">自分の思考を外に出すと、自分だけでなく、仲間とAIもその文脈を使える。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">WHAT</div>
+        <h2>2nd Brainとは、<br>人間とAI agentが共有するVaultである</h2>
+        <p>Obsidianで人間が編集し、AI agentが読み書き・探索・実行します。</p>
+      </div>
+      <div class="vault-architecture" aria-label="人間、Vault、AI agentの関係">
+        <div class="actor">
+          <strong>人間</strong>
+          <span>考える・判断する・編集する</span>
+        </div>
+        <div class="connector">↔<small>Obsidian</small></div>
+        <div class="vault-core">
+          <h3>VAULT</h3>
+          <p>自分が所有する永続的な文脈</p>
+          <div class="vault-items">
+            <div class="vault-item">ノート・写真</div>
+            <div class="vault-item">リンク・出典</div>
+            <div class="vault-item">目的・判断理由</div>
+            <div class="vault-item">失敗・結果</div>
+            <div class="vault-item">タスク・作業履歴</div>
+            <div class="vault-item">ルール・成果物</div>
+          </div>
+        </div>
+        <div class="connector">↔<small>読む・書く・実行</small></div>
+        <div class="actor">
+          <strong>AI agent</strong>
+          <span>探索する・問い返す・整理する・作業する</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">WHAT / CONDITIONS</div>
+        <h2>保存されているだけでは、<br>まだ2nd Brainではない</h2>
+        <p>文脈が次の問い・判断・行動に再利用されて、初めて「脳」として機能します。</p>
+      </div>
+      <div class="conditions">
+        <div class="condition"><b>保存</b><div><strong>記憶</strong><span>経験を失わない</span></div></div>
+        <div class="condition"><b>接続</b><div><strong>構造</strong><span>関係を辿れる</span></div></div>
+        <div class="condition"><b>検索</b><div><strong>想起</strong><span>必要な文脈を呼び戻す</span></div></div>
+        <div class="condition"><b>問い</b><div><strong>思考</strong><span>過去から新しい問いを作る</span></div></div>
+        <div class="condition"><b>更新</b><div><strong>学習</strong><span>結果と失敗を反映する</span></div></div>
+        <div class="condition"><b>実行</b><div><strong>行動</strong><span>判断を次の作業に使う</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">CONTEXT / TEST</div>
+        <h2>同じAIでも、<br>持っている文脈で答えは変わる</h2>
+        <p>本人について何も説明せず、まったく同じ短い質問を投げます。</p>
+      </div>
+      <div class="context-prompt">
+        <p><small>SAME PROMPT</small>「俺の鳥人間での実績を<br>100字で解答」</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">CONTEXT / NONE 01</div>
+        <h2>文脈がないと、<br>空白を「具体的な架空情報」で埋める</h2>
+        <p>文章は自然で具体的です。しかし、本人の記録を参照していません。</p>
+      </div>
+      <div class="chat-mock" aria-label="文脈を指定せず鳥人間での実績を質問したGeminiとの会話">
+        <div class="chat-mock-head"><span>回答例</span><span>文脈：未指定</span></div>
+        <div class="chat-body">
+          <div class="chat-user">俺の鳥人間での実績を100字で解答</div>
+          <div class="chat-response">
+            <div class="chat-service-icon" aria-hidden="true"><img src="assets/icon-gemini.svg" alt=""></div>
+            <div class="chat-response-main">
+              <div class="chat-service-name">Gemini <span>回答</span></div>
+              <p class="chat-answer">東京科学大学Meisterにて<mark>代表・チーム設計・電装班長</mark>を歴任。<mark>2024年大会</mark>では機体<mark>「玄鳥」</mark>でチームを<mark>11年ぶりの3位入賞</mark>へと導き、センサーデータのリアルタイム表示システム開発や組織運営を完遂した。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="context-evidence">
+        <div class="context-tags" aria-label="根拠のない具体情報">
+          <span class="context-tag">2024年大会</span>
+          <span class="context-tag">機体「玄鳥」</span>
+          <span class="context-tag">11年ぶりの3位</span>
+          <span class="context-tag">代表・チーム設計</span>
+        </div>
+        <div class="context-verdict">具体的だから、知らない人には正解に見える。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">CONTEXT / NONE 02</div>
+        <h2>別のAIは、<br>空白を「無難な一般論」で埋める</h2>
+        <p>履歴書らしい言葉は並びますが、本人固有の成果には到達できません。</p>
+      </div>
+      <div class="chat-mock" aria-label="文脈を指定せず鳥人間での実績を質問したChatGPTとの会話">
+        <div class="chat-mock-head"><span>回答例</span><span>文脈：未指定</span></div>
+        <div class="chat-body">
+          <div class="chat-user">俺の鳥人間での実績を100字で解答</div>
+          <div class="chat-response">
+            <div class="chat-service-icon" aria-hidden="true"><img src="assets/icon-openai.svg" alt=""></div>
+            <div class="chat-response-main">
+              <div class="chat-service-name">ChatGPT <span>回答</span></div>
+              <p class="chat-answer"><mark>社会人・学生混成</mark>の人力飛行機チームで<mark>PM・全体設計</mark>を担当。<mark>全国のメンバー</mark>を束ね、機体開発、試験飛行、鳥人間コンテスト本番運用まで一貫して推進し、複雑課題を整理して<mark>組織の意思決定と実行力向上</mark>を実現した。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="context-evidence">
+        <div class="context-tags" aria-label="本人の記録に基づかない一般論">
+          <span class="context-tag">社会人・学生混成</span>
+          <span class="context-tag">PM・全体設計</span>
+          <span class="context-tag">全国のメンバー</span>
+          <span class="context-tag">組織の意思決定</span>
+        </div>
+        <div class="context-verdict">もっともらしい。しかし、誰の実績にもなり得る。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">CONTEXT / GROUNDED</div>
+        <h2>文脈があれば、<br>事実を根拠付きで圧縮できる</h2>
+        <p>モデルに長く説明したのではなく、蓄積された本人の記録を参照しています。</p>
+      </div>
+      <div class="grounded-answer">
+        <div class="grounded-prompt">俺の鳥人間での実績を100字で解答</div>
+        <p class="grounded-copy">東工大Meisterで<mark>全体設計兼電装操縦班長</mark>を務め、墜落原因を分析し機体設計・操縦系・試験運用を再構築。<mark>2023年鳥人間コンテストで3851.83m、13機中4位</mark>を達成。<mark>全フライトデータ保存</mark>にも成功。</p>
+        <p class="grounded-note">役割・失敗・数値・成果を、本人の記録から取得</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">CONTEXT / WARNING</div>
+        <h2>無料でAIは使える。<br>しかし、回答は低品質化する</h2>
+        <p>文脈のないAIは、分からない空白をもっともらしく補います。</p>
+      </div>
+      <div class="quality-warning">
+        <h3>捏造を検証せず使うと、<br>知識と判断そのものが腐敗する。</h3>
+        <div class="corruption-loop" aria-label="捏造によるコンテキスト腐敗の循環">
+          <div class="corruption-step">文脈のない生成</div>
+          <div class="corruption-step">もっともらしい捏造</div>
+          <div class="corruption-step">記録へ保存</div>
+          <div class="corruption-step">事実として再利用</div>
+        </div>
+        <p>記録しなければ忘れる。検証せず記録すれば腐る。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-intro">
+        <div class="eyebrow">HOW / HANDS-ON</div>
+        <h2>では、実際に<br>Vaultを構築する</h2>
+        <p>記録を入れて終わりではなく、人間とAI agentが同じ文脈を使う循環を作ります。</p>
+      </div>
+      <div class="hands-on-flow">
+        <div class="hands-on-step"><b>01</b><strong>Vaultを作る</strong><span>自分が所有する場所を用意する</span></div>
+        <div class="hands-on-step"><b>02</b><strong>記録する</strong><span>写真とノートを入れる</span></div>
+        <div class="hands-on-step"><b>03</b><strong>つなげる</strong><span>ノート間の関係を作る</span></div>
+        <div class="hands-on-step"><b>04</b><strong>AI agentに読ませる</strong><span>Vaultを文脈として渡す</span></div>
+        <div class="hands-on-step"><b>05</b><strong>問い・作業</strong><span>質問、整理、実行をさせる</span></div>
+        <div class="hands-on-step"><b>06</b><strong>結果を戻す</strong><span>成果と失敗を再び記録する</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="shell">
+      <div class="eyebrow">MAKE YOUR SECOND BRAIN</div>
+      <p class="closing-kicker">AIとVaultを使い、自分と仲間の文脈を育て続ける。</p>
+      <h2 class="closing-line">答えを探すのではなく、<br>問いを立てる人になれ</h2>
+    </div>
+  </section>
+</main>
+
+<footer><div class="shell">本庄早稲田2｜セカンドブレインを構築しよう</div></footer>
+
+<script>
+  const progressBar=document.getElementById('progressBar');
+  function updateProgress(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progressBar.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  window.addEventListener('resize',updateProgress);
+  updateProgress();
+
+  const tabs=[...document.querySelectorAll('.pyramid-tab')];
+  const frame=document.getElementById('pyramidFrame');
+  const asset=document.getElementById('pyramidAsset');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));
+      asset.src=tab.dataset.src;
+      asset.alt=tab.dataset.alt;
+      frame.setAttribute('aria-labelledby',tab.id);
+    });
+  });
+</script>
+</body>
+</html>

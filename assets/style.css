@@ -68,6 +68,23 @@ a {
   margin-bottom: 18px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-link {
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topbar-link:hover {
+  text-decoration: underline;
+}
+
 .home-mark {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
@@ -230,6 +247,35 @@ a {
     var(--panel-strong);
 }
 
+.panel-swingby {
+  border-color: rgba(255, 209, 102, 0.35);
+  background:
+    linear-gradient(135deg, rgba(255, 209, 102, 0.13), rgba(116, 242, 206, 0.08)),
+    var(--panel-strong);
+}
+
+.swingby-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.swingby-facts span {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.swingby-facts strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+}
+
 .section-heading {
   margin-bottom: 22px;
 }
@@ -268,6 +314,11 @@ a {
 .timeline-card:hover,
 .button:hover {
   border-color: rgba(116, 242, 206, 0.45);
+}
+
+.link-card-featured {
+  border-color: rgba(255, 209, 102, 0.4);
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.12), rgba(116, 242, 206, 0.05));
 }
 
 .link-label,
@@ -386,6 +437,10 @@ a {
 
   .hero-tagline {
     margin-top: 10px;
+  }
+
+  .swingby-facts {
+    grid-template-columns: 1fr;
   }
 
   .timeline-year {
